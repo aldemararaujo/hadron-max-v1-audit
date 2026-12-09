@@ -185,6 +185,7 @@
 
     .section-view { display: none; }
     .section-view.active { display: block; }
+    .section-view.filtered-out { display: none; }
 
     .qr-box {
       display: flex;
@@ -468,7 +469,7 @@
       const term = e.target.value.toLowerCase().trim();
       searchableSections.forEach(sec => {
         const text = sec.innerText.toLowerCase();
-        sec.style.display = text.includes(term) ? 'block' : 'none';
+        sec.classList.toggle('filtered-out', !text.includes(term));
       });
     });
 
