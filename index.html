@@ -209,6 +209,52 @@
       margin-top: 2rem;
     }
 
+    .audit-documents { padding-inline-start: 1.3rem; }
+    .audit-documents li + li { margin-top: 0.4rem; }
+    .audit-documents a { color: var(--text); text-underline-offset: 0.18em; }
+    .audit-documents a:hover { color: var(--primary-hover); }
+
+    .audit-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .audit-gallery a {
+      display: block;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .audit-gallery a:hover { box-shadow: 0 0 0 2px var(--primary); }
+    .audit-gallery a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .audit-gallery img { display: block; width: 100%; height: auto; }
+    .audit-gallery span { display: block; padding: 0.5rem 0.65rem; font-size: 0.9rem; }
+
+    .photo-dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      padding: 1rem;
+      max-width: min(94vw, 64rem);
+      max-height: 92dvh;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      color: var(--text);
+      overflow: auto;
+    }
+
+    .photo-dialog::backdrop { background: rgb(0 0 0 / 75%); }
+    .photo-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+    .photo-dialog img { display: block; max-width: 100%; max-height: 74dvh; width: auto; height: auto; margin-inline: auto; }
+
     @media print {
       header, nav.tabs, .no-print { display: none !important; }
       .section-view { display: block !important; }
@@ -242,6 +288,8 @@
       <button class="tab-btn" data-target="identificacao">Identificação</button>
       <button class="tab-btn" data-target="logs">Logs de Auditoria (LOG-000 a 003)</button>
       <button class="tab-btn" data-target="pop">POP Operacional</button>
+      <button class="tab-btn" data-target="documentos">Documentos</button>
+      <button class="tab-btn" data-target="fotos">Fotos</button>
       <button class="tab-btn" data-target="etiqueta">Etiqueta QR Code</button>
     </nav>
 
@@ -277,6 +325,70 @@
             <div class="spec-value">Prof. Dr. Aldemar Araujo Castro</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section-view active searchable" data-group="documentos" aria-labelledby="auditDocuments">
+      <div class="card">
+        <h2 class="card-title" id="auditDocuments">Documentos da auditoria</h2>
+        <ul class="audit-documents">
+          <li><a href="docs/00-marco-zero.html">LOG-000 · Marco zero e inspeção visual</a></li>
+          <li><a href="docs/01-inspecao.html">LOG-001 · Inspeção física e segurança elétrica</a></li>
+          <li><a href="docs/02-energizacao.html">LOG-002 · Energização e testes de subsistemas</a></li>
+          <li><a href="docs/03-calibracao.html">LOG-003 · Calibração e primeira impressão</a></li>
+          <li><a href="docs/04-pop-operacao.html">Procedimento Operacional Padrão (POP)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-view active searchable" data-group="fotos" aria-labelledby="auditPhotos">
+      <div class="card">
+        <h2 class="card-title" id="auditPhotos">Galeria de evidências</h2>
+        <p>Selecione uma foto para ampliar.</p>
+        <ul class="audit-gallery">
+          <li>
+            <a href="evidencias/2026-12-09-foto-01.jpg" aria-label="Ampliar foto 1: Vista geral da impressora">
+              <img src="evidencias/2026-12-09-foto-01.jpg" alt="Vista geral da impressora" width="1000" height="1000" loading="lazy" decoding="async">
+              <span>Vista geral da impressora</span>
+            </a>
+          </li>
+          <li>
+            <a href="evidencias/2026-12-09-foto-02.jpg" aria-label="Ampliar foto 2: Detalhe do cabeçote e do filamento">
+              <img src="evidencias/2026-12-09-foto-02.jpg" alt="Detalhe do cabeçote e do filamento" width="1000" height="1000" loading="lazy" decoding="async">
+              <span>Detalhe do cabeçote e do filamento</span>
+            </a>
+          </li>
+          <li>
+            <a href="evidencias/2026-12-09-foto-03.jpg" aria-label="Ampliar foto 3: Mesa e botão de emergência">
+              <img src="evidencias/2026-12-09-foto-03.jpg" alt="Mesa e botão de emergência" width="1000" height="1000" loading="lazy" decoding="async">
+              <span>Mesa e botão de emergência</span>
+            </a>
+          </li>
+          <li>
+            <a href="evidencias/2026-12-09-foto-04.jpg" aria-label="Ampliar foto 4: Painel de controle e mesa">
+              <img src="evidencias/2026-12-09-foto-04.jpg" alt="Painel de controle e mesa" width="1000" height="1000" loading="lazy" decoding="async">
+              <span>Painel de controle e mesa</span>
+            </a>
+          </li>
+          <li>
+            <a href="evidencias/2026-12-09-foto-05.jpg" aria-label="Ampliar foto 5: Conjunto extrusor e cabeamento">
+              <img src="evidencias/2026-12-09-foto-05.jpg" alt="Conjunto extrusor e cabeamento" width="1000" height="1000" loading="lazy" decoding="async">
+              <span>Conjunto extrusor e cabeamento</span>
+            </a>
+          </li>
+          <li>
+            <a href="evidencias/2026-12-09-foto-06.jpg" aria-label="Ampliar foto 6: Mesa, conexões e eletrônica de potência">
+              <img src="evidencias/2026-12-09-foto-06.jpg" alt="Mesa, conexões e eletrônica de potência" width="1000" height="1000" loading="lazy" decoding="async">
+              <span>Mesa, conexões e eletrônica de potência</span>
+            </a>
+          </li>
+          <li>
+            <a href="evidencias/2026-12-09-foto-07.jpg" aria-label="Ampliar foto 7: Etiqueta da fonte de alimentação">
+              <img src="evidencias/2026-12-09-foto-07.jpg" alt="Etiqueta da fonte de alimentação" width="1000" height="1000" loading="lazy" decoding="async">
+              <span>Etiqueta da fonte de alimentação</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -425,6 +537,14 @@
     </section>
   </main>
 
+  <dialog class="photo-dialog no-print" id="photoDialog" aria-labelledby="photoCaption">
+    <div class="photo-dialog-heading">
+      <h2 class="card-title" id="photoCaption">Foto da auditoria</h2>
+      <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
+    </div>
+    <img id="enlargedPhoto" alt="" width="1000" height="1000">
+  </dialog>
+
   <footer>
     <div class="container">
       Documentação Pública de Auditoria Técnica • Wietech Hadron Max V1 • Atualizado em 09-12-2026
@@ -471,6 +591,22 @@
         const text = sec.innerText.toLowerCase();
         sec.classList.toggle('filtered-out', !text.includes(term));
       });
+    });
+
+    const photoDialog = document.getElementById('photoDialog');
+    const enlargedPhoto = document.getElementById('enlargedPhoto');
+    const photoCaption = document.getElementById('photoCaption');
+
+    document.querySelector('.audit-gallery').addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!link || !photoDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      const caption = link.querySelector('img').alt;
+      photoCaption.textContent = caption;
+      enlargedPhoto.alt = caption;
+      enlargedPhoto.src = link.href;
+      photoDialog.showModal();
     });
 
     const currentUrl = window.location.href;
