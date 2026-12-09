@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoria Técnica e POP — Wietech Hadron Max V1</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --success-bg: #064e3b;
+      --success-text: #a7f3d0;
+      --warn-bg: #78350f;
+      --warn-text: #fde68a;
+      --info-bg: #0c4a6e;
+      --info-text: #bae6fd;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 1rem; }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .title-group h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .title-group p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .controls { display: flex; gap: 0.5rem; align-items: center; }
+
+    button {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    button:hover { border-color: var(--primary); color: var(--primary); }
+
+    button.primary-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] button.primary-btn { color: #0f172a; }
+    button.primary-btn:hover { background-color: var(--primary-hover); }
+
+    .search-bar { margin-top: 1rem; }
+    .search-bar input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .search-bar input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    nav.tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .tab-btn { white-space: nowrap; padding: 0.6rem 1.1rem; border-radius: 8px; background-color: var(--surface); }
+    .tab-btn.active { background-color: var(--primary); color: #ffffff; border-color: var(--primary); }
+    [data-theme="dark"] .tab-btn.active { color: #0f172a; }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title { font-size: 1.15rem; font-weight: 700; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-done { background-color: var(--success-bg); color: var(--success-text); }
+    .badge-pending { background-color: var(--warn-bg); color: var(--warn-text); }
+    .badge-info { background-color: var(--info-bg); color: var(--info-text); }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .spec-item {
+      background-color: var(--surface-alt);
+      padding: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .spec-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+    .spec-value { font-size: 0.98rem; font-weight: 700; margin-top: 0.2rem; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    th { background-color: var(--surface-alt); font-weight: 700; }
+
+    ul, ol { padding-left: 1.4rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.5rem; }
+
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .qr-box {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      background-color: var(--surface-alt);
+      padding: 1.25rem;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+    }
+
+    .qr-box img { background: #ffffff; padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    @media print {
+      header, nav.tabs, .no-print { display: none !important; }
+      .section-view { display: block !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>Wietech Hadron Max V1 — Diário de Auditoria e POP</h1>
+          <p>Rastreabilidade Eletromecânica, Comissionamento e Operação Padrão • Maceió - AL</p>
+        </div>
+        <div class="controls no-print">
+          <button id="themeToggle" type="button">Alternar Tema</button>
+          <button onclick="window.print()" type="button">Imprimir Guia</button>
+        </div>
+      </div>
+      <div class="search-bar no-print">
+        <input type="text" id="searchInput" placeholder="Filtrar etapas, parâmetros técnicos, temperaturas ou códigos de falha...">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" data-target="all">Visão Completa</button>
+      <button class="tab-btn" data-target="identificacao">Identificação</button>
+      <button class="tab-btn" data-target="logs">Logs de Auditoria (LOG-000 a 003)</button>
+      <button class="tab-btn" data-target="pop">POP Operacional</button>
+      <button class="tab-btn" data-target="etiqueta">Etiqueta QR Code</button>
+    </nav>
+
+    <section class="section-view active searchable" data-group="identificacao">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Ficha Patrimonial e Técnica do Equipamento</span>
+          <span class="badge badge-info">Ativo Catalogado</span>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item">
+            <div class="spec-label">Fabricante e Modelo</div>
+            <div class="spec-value">Wietech 3D — Hadron Max V1</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Volume Útil de Impressão</div>
+            <div class="spec-value">300 × 300 × 300 mm (FDM)</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Fonte Chaveada Principal</div>
+            <div class="spec-value">ANDELI S-500-48 (+48V DC, 10,4A)</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Entrada AC da Fonte</div>
+            <div class="spec-value">85-132V ou 170-264V (Chave 230V)</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Drivers de Passo</div>
+            <div class="spec-value">Microstep Driver DM Externos</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Responsável Técnico</div>
+            <div class="spec-value">Prof. Dr. Aldemar Araujo Castro</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-view active searchable" data-group="logs">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">LOG-000: Marco Zero — Recebimento e Inspeção Visual</span>
+          <span class="badge badge-done">Concluído • 09-12-2026</span>
+        </div>
+        <p>Levantamento fotográfico realizado entre 11:53 e 11:54 antes de qualquer energização:</p>
+        <ul>
+          <li><strong>Chassi e Pórtico:</strong> Perfis de alumínio anodizado íntegros, sem empenamentos, com gravação original <code>HADRON MAX</code>.</li>
+          <li><strong>Cabeçote Extrusor:</strong> Conjunto direto original Wietech no carro X com fiação em malha náutica preservada.</li>
+          <li><strong>Mesa de Impressão:</strong> Placa de vidro plano íntegra, contendo peça residual branca aderida e carretel de filamento apoiado sobre a superfície.</li>
+          <li><strong>Painel Frontal (IHM):</strong> Visor LCD gráfico monocromático, seletor giratório, porta USB frontal e botão cogumelo de emergência vermelho.</li>
+          <li><strong>Eletrônica e Fonte:</strong> Drivers externos <code>Microstep Driver DM</code> e fonte industrial <code>ANDELI S-500-48</code> com lacre de garantia marcado no mês 5.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-view active searchable" data-group="logs">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">LOG-001: Fase 1 — Inspeção Física e Segurança Elétrica</span>
+          <span class="badge badge-pending">Aguardando Execução Presencial</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Verificação Técnica</th>
+              <th>Critério de Aprovação</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1.1</td><td>Desobstrução da mesa</td><td>Retirar carretel de filamento e peça branca do vidro</td><td>Pendente</td></tr>
+            <tr><td>1.2</td><td>Chave seletora ANDELI S-500-48</td><td>Confirmar chave lateral na posição 230V (rede 220V Maceió)</td><td>Pendente</td></tr>
+            <tr><td>1.3</td><td>Botão de emergência e cabo AC</td><td>Botão vermelho destravado e cabo de força sem danos</td><td>Pendente</td></tr>
+            <tr><td>1.4</td><td>Conexões de alta corrente</td><td>Conectores XT60 da mesa e bornes de 48V firmes</td><td>Pendente</td></tr>
+            <tr><td>1.5</td><td>Movimentação manual lenta</td><td>Eixos X, Y e Z deslizando suavemente e correias GT2 esticadas</td><td>Pendente</td></tr>
+            <tr><td>1.6</td><td>Limpeza básica</td><td>Remoção de poeira nos perfis, ventoinhas e vidro</td><td>Pendente</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-view active searchable" data-group="logs">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">LOG-002: Fase 2 — Energização e Testes de Subsistemas</span>
+          <span class="badge badge-pending">Aguardando Fase 1</span>
+        </div>
+        <ol>
+          <li><strong>Energização e IHM:</strong> Ligar em 220V após validar chave da fonte em 230V. Verificar acendimento do LCD verde e leitura ambiente entre 20 °C e 35 °C sem erros <code>MINTEMP</code> ou <code>MAXTEMP</code>.</li>
+          <li><strong>Ventilação e Navegação:</strong> Validar giro contínuo da ventoinha do dissipador do extrusor e resposta do seletor giratório nos menus.</li>
+          <li><strong>Retorno à Origem (Auto Home):</strong> Com a mão sobre o botão de emergência, acionar <code>Prepare - Auto Home</code> e confirmar parada imediata nos fins de curso X, Y e Z.</li>
+          <li><strong>Ensaio Térmico PLA:</strong> Acionar <code>Prepare - Preheat PLA</code> (bico 200 °C e mesa 60 °C) e validar estabilização sem erro <code>Thermal Runaway</code>.</li>
+          <li><strong>Resfriamento Seguro:</strong> Desativar aquecimento e aguardar o bico baixar de 50 °C antes de desligar a energia geral.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-view active searchable" data-group="logs">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">LOG-003: Fase 3 — Calibração Geométrica e Primeira Impressão</span>
+          <span class="badge badge-pending">Aguardando Fase 2</span>
+        </div>
+        <ol>
+          <li><strong>Nivelamento em 4 Pontos:</strong> Com a mesa a 60 °C e motores liberados (<code>Disable Steppers</code>), nivelar os 4 cantos com papel sulfite A4 75 g em duas voltas cruzadas.</li>
+          <li><strong>Carregamento de Filamento:</strong> Aquecer bico a 200 °C, cortar ponta do PLA 1,75 mm em 45 graus e alimentar pelo extrusor direto Wietech até purgar fio uniforme.</li>
+          <li><strong>Perfil Base no Fatiador:</strong> Volume 300 × 300 × 300 mm, bico 0,4 mm, camada 0,20 mm, velocidade 45 a 50 mm-s, retração direct drive 1,5 mm a 35 mm-s.</li>
+          <li><strong>Cubo de Calibração XYZ:</strong> Imprimir cubo 20 × 20 × 20 mm via cartão SD e aferir medidas com paquímetro (tolerância de ±0,2 mm).</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-view active searchable" data-group="pop">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Procedimento Operacional Padrão (POP)</span>
+          <span class="badge badge-info">Uso Obrigatório</span>
+        </div>
+        <h3>1. Checklist Rápido Antes de Imprimir</h3>
+        <ul>
+          <li>Limpar o vidro frio com álcool isopropílico e papel toalha.</li>
+          <li>Instalar o carretel exclusivamente no suporte externo (proibido apoiar objetos sobre a mesa).</li>
+          <li>Conferir nivelamento da mesa e botão de emergência destravado.</li>
+        </ul>
+
+        <h3 style="margin-top: 1.25rem;">2. Parâmetros Recomendados por Polímero</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Polímero</th>
+              <th>Bico</th>
+              <th>Mesa</th>
+              <th>Velocidade</th>
+              <th>Ventoinha</th>
+              <th>Preparo do Vidro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PLA</strong></td><td>195 a 210 °C</td><td>60 °C</td><td>45 a 55 mm-s</td><td>100%</td><td>Vidro limpo com álcool isopropílico</td></tr>
+            <tr><td><strong>PETG</strong></td><td>230 a 245 °C</td><td>75 a 85 °C</td><td>35 a 45 mm-s</td><td>30% a 50%</td><td>Cola bastão ou fita azul (evita lascar o vidro)</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top: 1.25rem;">3. Diagnóstico Rápido de Falhas</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Anomalia</th>
+              <th>Causa Provável</th>
+              <th>Ação Corretiva</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Clique no extrusor sem sair plástico</td><td>Bico entupido ou temperatura baixa</td><td>Elevar temperatura em 15 °C e usar agulha de 0,4 mm</td></tr>
+            <tr><td>Peça soltando da mesa</td><td>Bico distante ou gordura no vidro</td><td>Renivelar nos 4 cantos com papel A4 e limpar com álcool</td></tr>
+            <tr><td>Camadas deslocadas (Layer Shift)</td><td>Correia GT2 frouxa ou driver aquecido</td><td>Tensionar correias X e Y e checar ventilação dos drivers DM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-view active" data-group="etiqueta">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Etiqueta de Identificação Física (QR Code)</span>
+          <span class="badge badge-info">Fixar no Chassi</span>
+        </div>
+        <div class="qr-box">
+          <img id="qrImage" src="" alt="QR Code do Portal de Auditoria" width="140" height="140">
+          <div>
+            <p><strong>Wietech Hadron Max V1 — Registro Público de Auditoria e POP</strong></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0.4rem 0;">
+              Escaneie para consultar o histórico de manutenção, checklist pré-operação e parâmetros de fatiamento.
+            </p>
+            <p style="font-size: 0.82rem; font-family: monospace;" id="pageUrlText"></p>
+            <button class="primary-btn no-print" style="margin-top: 0.6rem;" onclick="window.print()">Imprimir Etiqueta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Documentação Pública de Auditoria Técnica • Wietech Hadron Max V1 • Atualizado em 09-12-2026
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('hadron-theme') || 'light';
+    htmlEl.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('hadron-theme', nextTheme);
+    });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section-view');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-target');
+
+        sections.forEach(sec => {
+          if (target === 'all' || sec.getAttribute('data-group') === target) {
+            sec.classList.add('active');
+          } else {
+            sec.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const searchableSections = document.querySelectorAll('.searchable');
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      searchableSections.forEach(sec => {
+        const text = sec.innerText.toLowerCase();
+        sec.style.display = text.includes(term) ? 'block' : 'none';
+      });
+    });
+
+    const currentUrl = window.location.href;
+    document.getElementById('pageUrlText').textContent = currentUrl;
+    document.getElementById('qrImage').src =
+      'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(currentUrl);
+  </script>
+</body>
+</html>
